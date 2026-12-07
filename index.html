@@ -173,7 +173,7 @@ p{margin:6px 0}
  <section class="slide sc-sorp" id="s-sorp"><div class="bg"></div><div class="in">
   <svg class="icon r" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="36" rx="4" fill="#fff6dc" stroke="#f3d98b" stroke-width="3"/><path d="M6 18l26 18 26-18" fill="none" stroke="#f3d98b" stroke-width="3"/><circle cx="32" cy="36" r="7" fill="#b8913f"/></svg>
   <h2 class="r">Hay una sorpresa</h2>
-  <p class="big r">El lugar exacto de la fiesta es un secreto. Lo sabrás una semana después de confirmar tu asistencia.</p>
+  <p class="big r">El lugar exacto de la fiesta es un secreto. Te lo compartiremos el 10 de enero.</p>
   <p class="big r" style="color:var(--goldd);font-weight:700">Cada lugar está pensado para alguien especial. Quiero que estés ahí.</p>
  </div></section>
 
@@ -213,7 +213,13 @@ p{margin:6px 0}
  <section class="slide sc-lugar" id="s-lugar"><div class="bg"></div><div class="in">
   <svg class="icon r" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 60C18 42 12 34 12 24a20 20 0 0140 0c0 10-6 18-20 36z" fill="#b8913f" stroke="#7a5a10" stroke-width="3"/><circle cx="32" cy="24" r="8" fill="#fff6dc"/></svg>
   <h2 class="r">Amatitlán, Guatemala</h2>
-  <div class="card r"><p class="big" style="font-weight:600;margin:0">El lugar exacto será una sorpresa.</p><p style="margin:8px 0 0">Una semana después de que confirmes tu asistencia te lo compartiremos.</p></div>
+  <div class="card r" id="lug1"><p class="big" style="font-weight:600;margin:0">El lugar exacto será una sorpresa.</p><p style="margin:8px 0 0">El 10 de enero te compartiremos la dirección y cómo llegar.</p></div>
+  <div id="lug2" hidden>
+   <div class="card" style="padding:14px 14px 12px"><p class="big" style="font-weight:700;margin:0 0 8px" id="dir"></p>
+    <iframe id="mapa" title="Mapa del lugar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:190px;border:0;border-radius:14px"></iframe>
+    <p style="margin:10px 0 0;font-weight:600">¿Cómo llegar?</p>
+    <div><a class="btn gold" id="gm" target="_blank" rel="noopener" style="padding:11px 20px;font-size:1rem;margin:4px">Google Maps</a><a class="btn alt" id="wz" target="_blank" rel="noopener" style="padding:11px 20px;font-size:1rem;margin:4px">Waze</a></div></div>
+  </div>
  </div></section>
 
  <section class="slide sc-vest" id="s-vest"><div class="bg"></div><div class="in">
@@ -335,9 +341,19 @@ $('ya').onclick=function(){try{localStorage.setItem(DONE,'1')}catch(e){}lock()};
 try{if(localStorage.getItem(DONE)==='1')lock()}catch(e){}
 /* fotos: solo desde el día del evento */
 (function(){if(Date.now()>=new Date(2027,0,30,0,0,0).getTime()){$('fotol').hidden=false;$('fotoq').textContent='Para guardar nuestros mejores momentos, súbelos a nuestra carpeta compartida.'}})();
+/* lugar: se libera solo el 10 de enero de 2027 */
+var REVEAL=new Date(2027,0,10,0,0,0).getTime(),ADDR=null;
+(function(){if(Date.now()<REVEAL)return;
+ try{ADDR=decodeURIComponent(escape(atob('NXRhLiBBdmVuaWRhIDM3OCwgQW1hdGl0bMOhbiwgR3VhdGVtYWxh')))}catch(e){return}
+ var q=encodeURIComponent(ADDR);
+ $('dir').textContent=ADDR;
+ $('mapa').src='https://maps.google.com/maps?q='+q+'&output=embed&z=16';
+ $('gm').href='https://www.google.com/maps/dir/?api=1&destination='+q;
+ $('wz').href='https://waze.com/ul?q='+q+'&navigate=yes';
+ $('lug1').hidden=true;$('lug2').hidden=false})();
 /* calendario: archivo .ics, se queda en la invitación */
 $('ics').onclick=function(){
- var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//XV Dayana//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:xv-dayana-20270130@invitacion','DTSTAMP:20261206T000000Z','DTSTART:20270130T223000Z','DTEND:20270131T023000Z','SUMMARY:XV años de Dayana','DESCRIPTION:Recepción 4:30 PM. Protocolo de inicio 5:00 PM. Te pedimos puntualidad. El lugar exacto será una sorpresa y te lo compartiremos una semana después de confirmar.','LOCATION:Amatitlán\\, Guatemala',
+ var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//XV Dayana//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:xv-dayana-20270130@invitacion','DTSTAMP:20261206T000000Z','DTSTART:20270130T223000Z','DTEND:20270131T023000Z','SUMMARY:XV años de Dayana','DESCRIPTION:Recepción 4:30 PM. Protocolo de inicio 5:00 PM. Te pedimos puntualidad. El lugar exacto te lo compartiremos el 10 de enero.','LOCATION:'+(ADDR?ADDR.replace(/,/g,'\\,'):'Amatitlán\\, Guatemala'),
  'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Mañana son los XV años de Dayana','END:VALARM',
  'BEGIN:VALARM','TRIGGER:-PT3H','ACTION:DISPLAY','DESCRIPTION:Hoy son los XV años de Dayana. Recuerda ser puntual','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
  try{var b=new Blob([L],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='XV-Dayana.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);$('icsok').hidden=false}catch(e){}};
