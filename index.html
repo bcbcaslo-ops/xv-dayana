@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>XV años de Dayana Castillo</title>
+<title>XV años de Dayana Castillo Lapoyeu</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap">
 <style>
 :root{--ink:#0f3a28;--ink2:#1d5a3f;--mint:#8fdcbc;--mint2:#d6f2e4;--beige:#f7eed8;--gold:#b8913f;--goldd:#7a5a10;--goldl:#f3d98b;--cream:#fff6dc;
@@ -57,7 +57,7 @@ p{margin:6px 0}
 .ring .k{font:italic 600 1.6rem "Cormorant Garamond",serif;color:var(--ink2);line-height:1}
 .ring .xv{font:italic 600 5.6rem/.95 "Cormorant Garamond",serif;background:linear-gradient(100deg,#8a6414,#e2b84d,#8a6414);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
 @keyframes shine{to{background-position:-200% 0}}
-.name{font-size:2.7rem;line-height:1;color:var(--ink);text-shadow:0 0 10px #fff,0 0 3px #fff}
+.name{font-size:min(2.25rem,7vw);line-height:1;color:var(--ink);text-shadow:0 0 10px #fff,0 0 3px #fff}
 .fecha{font-size:1.3rem;font-weight:500;margin-top:14px}
 .fecha b{font:700 2.8rem/1 "Cormorant Garamond",serif;margin:0 .15em;vertical-align:-.06em}
 /* chispas */
@@ -140,7 +140,7 @@ p{margin:6px 0}
 @keyframes byein{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 .byeXV{font:700 6.5rem/0.9 "Cormorant Garamond",serif;background:linear-gradient(120deg,#7a5a10,#f3d98b 40%,#b8913f 60%,#7a5a10);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 6px rgba(122,90,16,.35));animation:shn 3s ease-in-out infinite}
 @keyframes shn{50%{filter:drop-shadow(0 3px 12px rgba(243,217,139,.95))}}
-.byeN{font:400 3.3rem/1.05 "Great Vibes",cursive;color:var(--ink);text-shadow:0 0 10px #fff,0 0 4px #fff;margin-top:4px}
+.byeN{font:400 2.9rem/1.05 "Great Vibes",cursive;color:var(--ink);text-shadow:0 0 10px #fff,0 0 4px #fff;margin-top:4px}
 .byeD{display:inline-block;margin-top:14px;padding:9px 20px;border:2px solid var(--gold);border-radius:99px;background:rgba(255,255,255,.92);font:700 1.35rem Jost,sans-serif;color:var(--goldd);letter-spacing:.5px}
 .byeB{margin-top:22px;font:700 2.2rem "Cormorant Garamond",serif;color:var(--ink);text-shadow:0 0 8px #fff}
 .wave{display:inline-block;transform-origin:70% 80%;animation:wv 1.4s ease-in-out infinite}
@@ -150,6 +150,29 @@ p{margin:6px 0}
 @keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.r{opacity:1}#spark,.cf{display:none}}
 @media(max-height:640px){h2{font-size:2.1rem}.ring .xv{font-size:5rem}.name{font-size:2.6rem}}
+
+/* lluvia de sobres */
+.rain{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sc-regalo .in{position:relative;z-index:2}
+.sc-regalo .card{background:#fff}
+.env{position:absolute;top:-60px;opacity:0}
+.env svg{display:block;width:100%;height:auto;filter:drop-shadow(0 3px 4px rgba(122,90,16,.35))}
+.slide.active .env{animation:envf linear infinite}
+@keyframes envf{0%{transform:translateY(0) rotate(var(--r0));opacity:0}8%{opacity:1}90%{opacity:1}100%{transform:translateY(112vh) rotate(var(--r1));opacity:0}}
+/* pantalla de padres */
+.hearts{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.hearts i{position:absolute;bottom:-30px;font-style:normal;color:#e8a0a8;opacity:0;animation:hup 7s ease-in infinite}
+@keyframes hup{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.7}100%{transform:translateY(-105vh) scale(1.2);opacity:0}}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px auto 8px;max-width:260px}
+.orn i{flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.orn span{color:var(--gold);font-size:1.3rem}
+.padres{padding:12px 14px 10px;border:2px solid var(--gold);position:relative}
+.padres .pl{font:600 .85rem Jost,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--goldd);margin:0 0 8px}
+.padres .pray{font:italic 600 1.1rem/1.3 "Cormorant Garamond",serif;color:var(--ink);margin:0}
+.padres .pn{font:400 1.9rem/1.1 "Great Vibes",cursive;color:var(--goldd);margin:8px 0 2px}
+.sc-msg h2{font-size:1.65rem}
+.sc-msg .big{font-size:1.05rem;line-height:1.4}
+.sc-msg .in{padding-bottom:6px}
 </style>
 </head>
 <body>
@@ -163,17 +186,23 @@ p{margin:6px 0}
   <div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="45.5"/></svg>
    <div style="padding:0 6%">
     <p class="k r">Mis</p><div class="xv r">XV</div><p class="k r">años</p>
-    <h1 class="script name r">Dayana Castillo</h1>
+    <h1 class="script name r">Dayana<br><span style="white-space:nowrap">Castillo Lapoyeu</span></h1>
    </div></div>
   <p class="fecha r">Sábado <b>30</b> de enero de 2027</p>
   <p class="fecha r" style="margin-top:2px">4:30 PM · Amatitlán, Guatemala</p>
  </div></section>
 
- <section class="slide sc-msg" id="s-msg"><div class="bg"></div><div class="in">
-  <svg class="icon r" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 54C10 38 6 24 14 16c6-6 14-3 18 4 4-7 12-10 18-4 8 8 4 22-18 38z" fill="#fff6dc" stroke="#b8913f" stroke-width="3"/></svg>
+ <section class="slide sc-msg" id="s-msg"><div class="bg"></div><div class="hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i></div><div class="in">
+  <svg class="icon r" viewBox="0 0 64 64" aria-hidden="true" style="width:42px;height:42px;margin-bottom:4px"><path d="M32 54C10 38 6 24 14 16c6-6 14-3 18 4 4-7 12-10 18-4 8 8 4 22-18 38z" fill="#fff6dc" stroke="#b8913f" stroke-width="3"/></svg>
   <h2 class="r">Una noche para recordar</h2>
-  <p class="big r">El 28 de enero cumplo quince años y los celebraremos el sábado 30, rodeada de las personas que han sido parte de mi historia.</p>
-  <p class="big r" style="font-weight:600">Tú eres una de ellas.</p>
+  <p class="big r">El 28 de enero cumplo quince años y los celebraremos el sábado 30, rodeada de las personas que han sido parte de mi historia. <b>Tú eres una de ellas.</b></p>
+  <div class="orn r"><i></i><span>✦</span><i></i></div>
+  <div class="card padres r">
+   <p class="pl">Con el corazón agradecido</p>
+   <p class="pray">“Gracias, Dios, por la vida de nuestra hija, por cada paso de su camino y por rodearnos de tanto amor. Bendice esta celebración, y con alegría invitamos a nuestra familia y amigos a compartirla con nosotros.”</p>
+   <p class="pn">Brian Castillo y Josefina Lapoyeu</p>
+   <p class="pl" style="margin-top:2px">Sus papás</p>
+  </div>
  </div></section>
 
  <section class="slide sc-gala" id="s-gala"><div class="bg"></div><div class="in">
@@ -269,11 +298,11 @@ p{margin:6px 0}
   <p class="frase r">Habrá una cena preparada con mucho cariño, y será todavía mejor contando contigo.</p>
  </div></section>
 
- <section class="slide sc-regalo" id="s-regalo"><div class="bg"></div><div class="in">
-  <svg class="icon r" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="26" width="48" height="30" rx="3" fill="#fff6dc" stroke="#b8913f" stroke-width="3"/><rect x="5" y="18" width="54" height="10" rx="3" fill="#f3d98b" stroke="#b8913f" stroke-width="3"/><path d="M32 18v38" stroke="#b8913f" stroke-width="4"/><path d="M32 18c-10-12-20-4-12 0M32 18c10-12 20-4 12 0" fill="none" stroke="#b8913f" stroke-width="3"/></svg>
-  <h2 class="r">Opciones de regalo</h2>
-  <p class="big r" style="font-weight:600">Tu presencia es mi mejor regalo.</p>
-  <p class="big r">Si deseas tener un detalle conmigo, puede ser un obsequio o un sobre con tus mejores deseos. Lo que nazca de tu corazón será recibido con todo mi cariño.</p>
+ <section class="slide sc-regalo" id="s-regalo"><div class="bg"></div><div class="rain" id="sobres" aria-hidden="true"></div><div class="in">
+  <svg class="icon r" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="16" width="52" height="34" rx="4" fill="#fff6dc" stroke="#b8913f" stroke-width="3"/><path d="M6 20l26 19 26-19" fill="none" stroke="#b8913f" stroke-width="3"/><path d="M32 52c-7-5-10-9-8-12 2-2 6-1 8 2 2-3 6-4 8-2 2 3-1 7-8 12z" fill="#e8a0a8" transform="translate(0 -8) scale(1)"/></svg>
+  <h2 class="r">Lluvia de sobres</h2>
+  <p class="big r" style="font-weight:700">Tu presencia es mi mejor regalo.</p>
+  <div class="card r" style="padding:16px 16px"><p style="margin:0;font-size:1.2rem">Si deseas tener un detalle conmigo, puedes ser parte de mi <b>lluvia de sobres</b>: un sobre con tus mejores deseos.</p><p style="margin:10px 0 0;font-size:1.1rem;font-weight:600;color:var(--goldd)">Lo que nazca de tu corazón será recibido con todo mi cariño.</p></div>
  </div></section>
 
  <section class="slide sc-conf" id="s-conf"><div class="bg"></div><div class="in">
@@ -309,7 +338,7 @@ p{margin:6px 0}
   <div class="card" id="nowait" hidden><p style="margin:0;font-weight:500"><b>¡Ups!</b> Revisaremos la disponibilidad y te avisaremos en una semana si todavía hay lugar para ti.</p><p style="margin:10px 0 0;font-weight:500">Tu respuesta fue no. Por tanto, si cambias de opinión, llena tu formulario y la revisaremos nuevamente.</p></div>
   <div id="bye" hidden style="padding:10px 0">
     <p class="byeXV">XV</p>
-    <p class="byeN">Dayana Castillo</p>
+    <p class="byeN">Dayana<br>Castillo Lapoyeu</p>
     <p class="byeD">30 de enero de 2027</p>
     <p class="byeB">¡Bye bye! <span class="wave">👋</span></p>
    </div>
@@ -377,6 +406,12 @@ $('ya').onclick=function(){try{localStorage.setItem(DONE,'1')}catch(e){}lock()};
 try{if(localStorage.getItem(DONE)==='1')lock()}catch(e){}
 /* fotos: solo desde el día del evento */
 (function(){if(Date.now()>=new Date(2027,0,30,0,0,0).getTime()){$('fotol').hidden=false;$('fotoq').textContent='Para guardar nuestros mejores momentos, súbelos a nuestra carpeta compartida.'}})();
+/* lluvia de sobres */
+(function(){var c=$('sobres'),svg='<svg viewBox="0 0 40 28"><rect x="1.5" y="1.5" width="37" height="25" rx="3" fill="#fff6dc" stroke="#b8913f" stroke-width="2"/><path d="M2 3l18 13L38 3" fill="none" stroke="#b8913f" stroke-width="2"/><circle cx="20" cy="16" r="3.2" fill="#e8a0a8" stroke="#b8913f" stroke-width="1"/></svg>';
+ for(var k=0;k<14;k++){var e=document.createElement('div');e.className='env';var w=26+Math.round(Math.random()*20);
+  e.style.cssText='left:'+(Math.random()*92)+'%;width:'+w+'px;animation-duration:'+(6+Math.random()*5)+'s;animation-delay:'+(-Math.random()*9)+'s;--r0:'+(-25+Math.random()*50)+'deg;--r1:'+(-60+Math.random()*120)+'deg';
+  e.innerHTML=svg;c.appendChild(e)}
+ document.querySelectorAll('.hearts i').forEach(function(h,n){h.style.left=(8+n*16)+'%';h.style.animationDelay=(n*1.1)+'s';h.style.fontSize=(16+n%3*8)+'px'})})();
 /* lugar: se libera solo el 10 de enero de 2027 */
 var REVEAL=new Date(2027,0,10,0,0,0).getTime(),ADDR=null;
 (function(){if(Date.now()<REVEAL)return;
