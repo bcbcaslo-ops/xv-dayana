@@ -206,6 +206,10 @@ h2,.sc-msg h2{font-family:"Great Vibes",cursive;font-style:normal;font-weight:40
 .hoy span{display:block;font-style:italic;font-weight:700;font-size:1.05rem;color:#5b4410}
 .cf{position:absolute;top:-6vh;width:9px;height:14px;border-radius:2px;opacity:0;animation:cfall linear infinite;z-index:2;pointer-events:none}
 @keyframes cfall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.95}100%{transform:translateY(112vh) rotate(540deg);opacity:0}}
+.mbox{position:relative;width:100%;height:190px;border-radius:14px;overflow:hidden;background:#e9f3ea}
+.mph,.mbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.mph svg{width:100%;height:100%;display:block}
+.mpt{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:rgba(255,255,255,.92);color:#7a5a10;font-style:italic;font-weight:700;font-size:1rem;padding:2px 12px;border-radius:12px;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 </style>
 </head>
 <body>
@@ -311,7 +315,8 @@ h2,.sc-msg h2{font-family:"Great Vibes",cursive;font-style:normal;font-weight:40
   <div class="card r" id="lug1"><p class="big" style="font-weight:600;margin:0">El lugar exacto será una sorpresa.</p><p style="margin:8px 0 0">El 10 de enero te compartiremos la dirección y cómo llegar.</p></div>
   <div id="lug2" hidden>
    <div class="card" style="padding:14px 14px 12px"><h2 id="ven" style="margin:0 0 2px"></h2><p class="big" style="font-weight:700;margin:0 0 8px" id="dir"></p>
-    <iframe id="mapa" title="Mapa del lugar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:190px;border:0;border-radius:14px"></iframe>
+    <div class="mbox"><a id="gm2" target="_blank" rel="noopener" class="mph" aria-label="Abrir ubicación en Google Maps"><svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="190" fill="#e9f3ea"/><path d="M-10 60 L310 30 M-10 140 L310 120 M70 -10 L110 200 M210 -10 L180 200" stroke="#fff" stroke-width="9" fill="none"/><path d="M-10 100 L310 85 M140 -10 L150 200" stroke="#f3e2a6" stroke-width="5" fill="none"/><ellipse cx="55" cy="40" rx="38" ry="20" fill="#cfe8d3"/><ellipse cx="250" cy="150" rx="40" ry="22" fill="#cfe8d3"/><ellipse cx="150" cy="150" rx="12" ry="4" fill="rgba(0,0,0,.18)"/><path d="M150 148 C128 118 124 104 124 92 a26 26 0 1 1 52 0 c0 12 -4 26 -26 56z" fill="#c0392b" stroke="#fff" stroke-width="3"/><circle cx="150" cy="92" r="9" fill="#fff"/></svg><span class="mpt">Toca para ver el mapa</span></a>
+    <iframe id="mapa" title="Mapa del lugar" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <p style="margin:10px 0 0;font-weight:600">¿Cómo llegar?</p>
     <div><a class="btn gold" id="gm" target="_blank" rel="noopener" style="padding:11px 22px;font-size:1.3rem;margin:4px">Google Maps</a><a class="btn alt" id="wz" target="_blank" rel="noopener" style="padding:11px 22px;font-size:1.3rem;margin:4px">Waze</a></div></div>
   </div>
@@ -460,6 +465,7 @@ var REVEAL=new Date(2027,0,10,0,0,0).getTime(),ADDR=null;
  var VEN=decodeURIComponent(escape(atob('SmFyZMOtbiBUYXJhY2VuYQ==')));var q=encodeURIComponent(VEN+', '+ADDR);
  $('ven').textContent=VEN;$('dir').textContent=ADDR;
  $('mapa').src='https://maps.google.com/maps?q='+q+'&output=embed&z=16';
+ $('gm2').href='https://www.google.com/maps/search/?api=1&query='+q;document.addEventListener('securitypolicyviolation',function(){var m=$('mapa');if(m)m.remove()});
  $('gm').href='https://www.google.com/maps/dir/?api=1&destination='+q;
  $('wz').href='https://waze.com/ul?q='+q+'&navigate=yes';
  $('lug1').hidden=true;$('lug2').hidden=false})();
