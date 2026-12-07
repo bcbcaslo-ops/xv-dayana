@@ -196,7 +196,8 @@ p{margin:6px 0}
  <section class="slide sc-fecha" id="s-fecha"><div class="bg"></div><div class="in">
   <div class="cal r card" style="padding:14px 10px"><h3>Enero 2027</h3><div class="g7" id="cal"></div></div>
   <div class="cd r" role="timer" aria-label="Cuenta regresiva"><div><b id="d">00</b><span>Días</span></div><div><b id="h">00</b><span>Horas</span></div><div><b id="m">00</b><span>Min.</span></div><div><b id="s">00</b><span>Seg.</span></div></div>
-  <p class="r"><a class="btn alt" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=XV%20a%C3%B1os%20de%20Dayana&amp;dates=20270130T163000/20270130T203000&amp;ctz=America/Guatemala&amp;location=Amatitl%C3%A1n%2C%20Guatemala">Guardar la fecha en mi calendario</a></p>
+  <p class="r"><button class="btn alt" id="ics" type="button">Guardar la fecha en mi calendario</button></p>
+  <p class="r" id="icsok" hidden style="font-size:1rem;font-weight:600">¡Listo! Ábrelo para agregarlo a tu calendario.</p>
  </div></section>
 
  <section class="slide sc-iti" id="s-iti"><div class="bg"></div><div class="in">
@@ -265,7 +266,7 @@ p{margin:6px 0}
 
  <div id="hint">Toca para continuar ›</div>
 
- <div id="fm"><div class="fh"><b>Tus datos</b><button class="btn alt" id="fx" type="button" style="padding:8px 16px;font-size:1rem;margin:0">Cerrar</button></div><div id="ff"><p style="font-size:1.15rem;font-weight:600">Abre el formulario con este botón:</p><p><a class="btn gold" id="go" href="https://docs.google.com/forms/d/e/1FAIpQLSeYV_DWKqxNC5HeT3b2dzL84gvOe0qnRePwDOmqDO7YUielYQ/viewform" target="_blank" rel="noopener noreferrer">Abrir formulario</a></p><p style="margin-top:14px">Si no se abre, copia el enlace y pégalo en tu navegador:</p><p><button class="btn alt" id="cp" type="button">Copiar enlace</button></p><p id="fu" style="word-break:break-all;font-size:.85rem;user-select:all;margin-top:8px">https://docs.google.com/forms/d/e/1FAIpQLSeYV_DWKqxNC5HeT3b2dzL84gvOe0qnRePwDOmqDO7YUielYQ/viewform</p></div><div class="fb"><button class="btn gold" id="ya2" type="button" style="margin:0">Ya lo envié</button></div></div>
+ <div id="fm"><div class="fh"><b>Tus datos</b><button class="btn alt" id="fx" type="button" style="padding:8px 16px;font-size:1rem;margin:0">Cerrar</button></div><div id="ff"><p id="fq" style="font-size:1.2rem;font-weight:600">Se abrió el formulario en otra pestaña. Llénalo y, al terminar, <b>regresa aquí</b> y toca "Ya lo envié".</p><p style="margin-top:14px">¿No se abrió? Toca este botón:</p><p><a class="btn gold" id="go" href="https://docs.google.com/forms/d/e/1FAIpQLSeYV_DWKqxNC5HeT3b2dzL84gvOe0qnRePwDOmqDO7YUielYQ/viewform" target="_blank" rel="noopener noreferrer">Abrir formulario</a></p><p style="margin-top:14px">O copia el enlace y pégalo en tu navegador:</p><p><button class="btn alt" id="cp" type="button">Copiar enlace</button></p><p id="fu" style="word-break:break-all;font-size:.85rem;user-select:all;margin-top:8px">https://docs.google.com/forms/d/e/1FAIpQLSeYV_DWKqxNC5HeT3b2dzL84gvOe0qnRePwDOmqDO7YUielYQ/viewform</p></div><div class="fb"><button class="btn gold" id="ya2" type="button" style="margin:0">Ya lo envié</button></div></div>
  <div id="no"><div class="in" style="margin:auto">
   <p class="gr" id="notitle" style="font-size:3.6rem">Muchas gracias</p>
   <p style="margin:12px 0 18px" id="notxt">Lamentamos que no puedas acompañarnos. Gracias por avisarnos y por tus buenos deseos para Dayana.</p>
@@ -278,7 +279,7 @@ p{margin:6px 0}
 
 <script>
 var $=function(i){return document.getElementById(i)};
-var FORM='https://docs.google.com/forms/d/e/1FAIpQLSeYV_DWKqxNC5HeT3b2dzL84gvOe0qnRePwDOmqDO7YUielYQ/viewform';
+var FORM='https://docs.google.com/forms/d/e/1FAIpQLSeYV_DWKqxNC5HeT3b2dzL84gvOe0qnRePwDOmqDO7YUielYQ/viewform',fmOpened=false;
 var BASE=['s-cover','s-msg','s-gala','s-sorp','s-ask'],MORE=['s-verso','s-fecha','s-iti','s-lugar','s-vest','s-cena','s-regalo','s-conf','s-foto','s-fin'];
 var seq=BASE.slice(),idx=0,yes=false,started=false;
 document.querySelectorAll('.slide').forEach(function(s){s.querySelectorAll('.r').forEach(function(e,i){e.style.setProperty('--i',i)})});
@@ -323,16 +324,23 @@ document.querySelectorAll('[data-dress]').forEach(function(b){b.onclick=function
  $('dresstxt').textContent=DR[k];$('dressmsg').hidden=false}});
 /* formulario enviado */
 function lock(){$('rs1').hidden=true;$('rs2').hidden=false}
-$('bw').onclick=function(){$('fm').classList.add('on');try{window.open(FORM,'_blank','noopener')}catch(e){};$('rsq').hidden=false};
+$('bw').onclick=function(){$('fm').classList.add('on');fmOpened=true;try{window.open(FORM,'_blank')}catch(e){};$('rsq').hidden=false};
 $('alt').addEventListener('click',function(){$('rsq').hidden=false});
 $('cp').onclick=function(){var b=this;function ok(){b.textContent='¡Enlace copiado!'}try{navigator.clipboard.writeText(FORM).then(ok,function(){var r=document.createRange();r.selectNodeContents($('fu'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Mantén presionado el enlace y cópialo'})}catch(e){}};
-$('go').addEventListener('click',function(){$('rsq').hidden=false});
+$('go').addEventListener('click',function(){fmOpened=true;$('rsq').hidden=false});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&$('fm').classList.contains('on')&&fmOpened){$('fq').innerHTML='¿Ya terminaste de enviar tu formulario? Si ya lo enviaste, toca <b>"Ya lo envié"</b>.'}});
 $('fx').onclick=function(){$('fm').classList.remove('on')};
 $('ya2').onclick=function(){$('fm').classList.remove('on');try{localStorage.setItem(DONE,'1')}catch(e){}lock()};
 $('ya').onclick=function(){try{localStorage.setItem(DONE,'1')}catch(e){}lock()};
 try{if(localStorage.getItem(DONE)==='1')lock()}catch(e){}
 /* fotos: solo desde el día del evento */
 (function(){if(Date.now()>=new Date(2027,0,30,0,0,0).getTime()){$('fotol').hidden=false;$('fotoq').textContent='Para guardar nuestros mejores momentos, súbelos a nuestra carpeta compartida.'}})();
+/* calendario: archivo .ics, se queda en la invitación */
+$('ics').onclick=function(){
+ var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//XV Dayana//ES','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:xv-dayana-20270130@invitacion','DTSTAMP:20261206T000000Z','DTSTART:20270130T223000Z','DTEND:20270131T023000Z','SUMMARY:XV años de Dayana','DESCRIPTION:Recepción 4:30 PM. Protocolo de inicio 5:00 PM. Te pedimos puntualidad. El lugar exacto será una sorpresa y te lo compartiremos una semana después de confirmar.','LOCATION:Amatitlán\\, Guatemala',
+ 'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Mañana son los XV años de Dayana','END:VALARM',
+ 'BEGIN:VALARM','TRIGGER:-PT3H','ACTION:DISPLAY','DESCRIPTION:Hoy son los XV años de Dayana. Recuerda ser puntual','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ try{var b=new Blob([L],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='XV-Dayana.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);$('icsok').hidden=false}catch(e){}};
 /* calendario */
 (function(){var c=$('cal'),f=new Date(2027,0,1).getDay();
  'DLMMJVS'.split('').forEach(function(l){var e=document.createElement('div');e.className='dh';e.textContent=l;c.appendChild(e)});
