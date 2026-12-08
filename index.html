@@ -220,11 +220,11 @@ h2,.sc-msg h2{font-family:"Great Vibes",cursive;font-style:normal;font-weight:40
 .sc-msg .padres .pl{font-size:min(1.05rem,2.1vh);margin:0 0 4px}
 .sc-msg .padres .pray{font-size:min(1.3rem,2.55vh,4.9vw);line-height:1.18}
 .sc-msg .padres .pn{font-size:min(1.9rem,3.8vh,8vw);margin:4px 0 0}
-.sc-gala .arch{width:min(62%,240px,27vh);margin-bottom:8px}
-.sc-gala .gr{font-size:min(2.3rem,4.4vh,8vw)!important;white-space:nowrap;margin:0!important;line-height:1.05}
-.sc-gala h2{font-size:min(2.6rem,5.2vh,11vw);margin:0 0 4px;line-height:1.05}
-.sc-gala .big{font-size:min(1.45rem,2.8vh,5.2vw);line-height:1.22;margin:4px 0}
-.sc-gala .in>p:last-child{font-size:min(1.4rem,2.8vh,5.4vw)!important;margin-top:2px!important}
+.sc-gala .arch{width:min(80%,340px,38vh);margin-bottom:6px}
+.sc-gala .gr{font-size:min(2.1rem,3.9vh,7.6vw)!important;white-space:nowrap;margin:0!important;line-height:1.05}
+.sc-gala h2{font-size:min(2.3rem,4.5vh,10vw);margin:0 0 2px;line-height:1.05}
+.sc-gala .big{font-size:min(1.3rem,2.45vh,4.9vw);line-height:1.2;margin:3px 0}
+.sc-gala .in>p:last-child{font-size:min(1.25rem,2.5vh,5vw)!important;margin-top:0!important}
 .sc-regalo .rg{padding:min(16px,1.8vh) 14px!important}.sc-regalo .rg p{font-size:min(1.45rem,3vh,5.4vw)!important;line-height:1.22}.sc-regalo .rg p+p{margin-top:min(10px,1.2vh)!important}.sc-regalo h2{font-size:min(3rem,6vh,12vw)}
 #no #notitle{font-size:min(3.4rem,7.5vh,14vw)!important;line-height:1.05}#no #notxt{font-size:min(1.4rem,2.9vh,5.4vw);margin:8px 0 12px!important;line-height:1.2}#no #nowait{padding:12px 14px}#no #nowait p{font-size:min(1.25rem,2.6vh,4.9vw)!important;line-height:1.2}#no #nobtn{margin-top:12px!important}
 
@@ -265,6 +265,19 @@ h2,.sc-msg h2{font-family:"Great Vibes",cursive;font-style:normal;font-weight:40
 .sc-cover .bg::after{content:"";position:absolute;inset:-40px;background:var(--intro) center/cover;filter:blur(18px) saturate(1.5);mix-blend-mode:multiply;opacity:.55}
 .hoy{border-color:#c4952b}
 @media (max-height:700px){.dd{height:min(38px,4.9vh)}.cal h3{font-size:1.6rem}.cd{margin:10px auto 4px}.cd b{font-size:1.5rem}.sc-fecha .btn{padding:11px 20px}.sc-iti .tl{gap:0}.sc-iti h2{font-size:2.4rem}}
+
+#intro .t1{font:italic 700 50px "Cormorant Garamond",Georgia,serif;fill:#8a6410;paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:7px;stroke-linejoin:round;letter-spacing:2px}
+#intro .t2{font:400 132px "Great Vibes",cursive;fill:#a87b12;paint-order:stroke;stroke:rgba(255,255,255,.8);stroke-width:9px;stroke-linejoin:round}
+#intro .t3{font:italic 700 33px "Cormorant Garamond",Georgia,serif;fill:#0f3a28;paint-order:stroke;stroke:rgba(255,255,255,.8);stroke-width:6px;stroke-linejoin:round;letter-spacing:1px}
+#intro .tx{opacity:0;animation:txin 1.6s ease-out .4s forwards}
+@keyframes txin{from{opacity:0}to{opacity:1}}
+#intro .st{fill:#fffbe6;stroke:#f1c54f;stroke-width:1.5;transform-box:fill-box;transform-origin:center;opacity:0;animation:stw 2.8s ease-in-out infinite;animation-delay:var(--dl,0s);filter:drop-shadow(0 0 6px #ffe28a)}
+@keyframes stw{0%,100%{opacity:0;transform:scale(.2) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:.4;transform:scale(.6) rotate(70deg)}}
+#intro .gem{fill:#7dffb6;opacity:0;animation:gempls 3.2s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes gempls{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.45;transform:scale(1)}}
+#intro .gem{transform-box:fill-box;transform-origin:center}
+#intro.opening .tx{transition:opacity .4s;opacity:0!important;animation:none}
+@media (prefers-reduced-motion:reduce){#intro .st{animation:none;opacity:.8}#intro .gem{animation:none}}
 </style>
 </head>
 <body>
@@ -442,7 +455,7 @@ h2,.sc-msg h2{font-family:"Great Vibes",cursive;font-style:normal;font-weight:40
  </div></div>
 
  <div id="intro"><div class="fx" id="ifx" aria-hidden="true"></div>
-  <button class="envbtn" id="abrir" aria-label="Abrir la invitación"><svg viewBox="0 0 736 1308" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><polygon class="hit" points="188,498 678,690 452,1034 24,832"/><circle class="ring" cx="352" cy="738" r="104"/><circle class="ring r2" cx="352" cy="738" r="104"/></svg></button>
+  <button class="envbtn" id="abrir" aria-label="Abrir la invitación"><svg viewBox="0 0 736 1308" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><polygon class="hit" points="188,498 678,690 452,1034 24,832"/><circle class="ring" cx="352" cy="738" r="104"/><circle class="ring r2" cx="352" cy="738" r="104"/><g class="tx" pointer-events="none"><text x="368" y="382" text-anchor="middle" class="t1">Mis XV años</text><text x="368" y="480" text-anchor="middle" class="t2">Dayana</text><text x="392" y="522" text-anchor="middle" class="t3">30 de enero de 2027</text></g><g class="tw" pointer-events="none"><g transform="translate(372,184) scale(1.35)"><path class="st" style="--dl:0s;--sz:1.5" d="M0-26C2-8 8-2 26 0 8 2 2 8 0 26-2 8-8 2-26 0-8-2-2-8 0-26z"/></g><g transform="translate(252,258) scale(1.35)"><path class="st" style="--dl:.7s" d="M0-20C2-6 6-2 20 0 6 2 2 6 0 20-2 6-6 2-20 0-6-2-2-6 0-20z"/></g><g transform="translate(292,212) scale(1.35)"><path class="st" style="--dl:1.4s" d="M0-16C1-5 5-1 16 0 5 1 1 5 0 16-1 5-5 1-16 0-5-1-1-5 0-16z"/></g><g transform="translate(333,172) scale(1.35)"><path class="st" style="--dl:2.1s" d="M0-18C2-5 5-2 18 0 5 2 2 5 0 18-2 5-5 2-18 0-5-2-2-5 0-18z"/></g><g transform="translate(372,138) scale(1.35)"><path class="st" style="--dl:.35s" d="M0-18C2-5 5-2 18 0 5 2 2 5 0 18-2 5-5 2-18 0-5-2-2-5 0-18z"/></g><g transform="translate(414,172) scale(1.35)"><path class="st" style="--dl:1.05s" d="M0-18C2-5 5-2 18 0 5 2 2 5 0 18-2 5-5 2-18 0-5-2-2-5 0-18z"/></g><g transform="translate(452,212) scale(1.35)"><path class="st" style="--dl:1.75s" d="M0-16C1-5 5-1 16 0 5 1 1 5 0 16-1 5-5 1-16 0-5-1-1-5 0-16z"/></g><g transform="translate(492,258) scale(1.35)"><path class="st" style="--dl:2.45s" d="M0-20C2-6 6-2 20 0 6 2 2 6 0 20-2 6-6 2-20 0-6-2-2-6 0-20z"/></g><circle class="gem" cx="372" cy="187" r="34"/></g></svg></button>
   <div class="envhint" id="envhint">Toca el sobre para abrir</div></div>
 </div>
 
