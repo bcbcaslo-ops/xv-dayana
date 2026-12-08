@@ -262,7 +262,7 @@ h2,.sc-msg h2{font-family:"Great Vibes",cursive;font-style:normal;font-weight:40
 .slide .bg{overflow:hidden}
 #hint{color:#5e4a14!important;text-shadow:0 0 8px #fff,0 0 3px #fff}
 .card{border-color:#d9c07a}
-.sc-cover .bg::after{content:"";position:absolute;inset:-40px;background:var(--intro) center/cover;filter:blur(18px) saturate(1.5);mix-blend-mode:multiply;opacity:.55}
+.sc-cover .bg::after{content:"";position:absolute;inset:-40px;background:var(--intro) center/cover;filter:blur(18px) saturate(1.5);mix-blend-mode:multiply;opacity:.35}
 .hoy{border-color:#c4952b}
 @media (max-height:700px){.dd{height:min(38px,4.9vh)}.cal h3{font-size:1.6rem}.cd{margin:10px auto 4px}.cd b{font-size:1.5rem}.sc-fecha .btn{padding:11px 20px}.sc-iti .tl{gap:0}.sc-iti h2{font-size:2.4rem}}
 
@@ -278,6 +278,19 @@ h2,.sc-msg h2{font-family:"Great Vibes",cursive;font-style:normal;font-weight:40
 #intro .gem{transform-box:fill-box;transform-origin:center}
 #intro.opening .tx{transition:opacity .4s;opacity:0!important;animation:none}
 @media (prefers-reduced-motion:reduce){#intro .st{animation:none;opacity:.8}#intro .gem{animation:none}}
+
+.dt{margin-top:min(14px,1.6vh);text-align:center;color:#0f3a28;text-shadow:0 0 12px rgba(255,255,255,.95),0 0 4px rgba(255,255,255,.9)}
+.dt .d1{font:italic 700 min(1.5rem,3vh,6vw) "Cormorant Garamond",Georgia,serif;letter-spacing:.38em;text-transform:uppercase;color:#7d560a;padding-left:.38em}
+.dt .d2{display:flex;align-items:baseline;justify-content:center;gap:.18em;line-height:1;margin:min(2px,.3vh) 0}
+.dt .n30{text-shadow:none;font:italic 700 min(5.4rem,10.5vh,21vw)/.9 "Cormorant Garamond",Georgia,serif;background:linear-gradient(180deg,#e9c25a,#b8861a 55%,#8a620f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8))}
+.dt .mes{font:400 min(3.3rem,6.5vh,13vw)/1 "Great Vibes",cursive;color:#a87b12;text-shadow:0 0 8px #fff,0 0 3px #fff}
+.dt .d3{font:700 min(1.7rem,3.4vh,6.8vw) "Cormorant Garamond",Georgia,serif;letter-spacing:.55em;padding-left:.55em;color:#0f3a28}
+.dt .od{display:flex;align-items:center;justify-content:center;gap:10px;margin:min(8px,1vh) auto;width:70%;color:#b8861a}
+.dt .od i{flex:1;height:1.5px;background:linear-gradient(90deg,transparent,#c4952b)}
+.dt .od i:last-child{background:linear-gradient(270deg,transparent,#c4952b)}
+.dt .od b{font-size:.8rem}
+.dt .d4{font:italic 700 min(1.7rem,3.4vh,6.6vw) "Cormorant Garamond",Georgia,serif;color:#0f3a28;letter-spacing:.12em}
+.dt .d5{white-space:nowrap;font:italic 700 min(1.15rem,2.4vh,4.4vw) "Cormorant Garamond",Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:#7d560a;padding-left:.13em;margin-top:2px}
 </style>
 </head>
 <body>
@@ -294,8 +307,7 @@ h2,.sc-msg h2{font-family:"Great Vibes",cursive;font-style:normal;font-weight:40
     <p class="k r">Mis</p><div class="xv r">XV</div><p class="k r">años</p>
     <h1 class="script name r">Dayana<br><span style="white-space:nowrap">Castillo Lapoyeu</span></h1>
    </div></div>
-  <p class="fecha r">Sábado <b>30</b> de enero de 2027</p>
-  <p class="fecha r" style="margin-top:2px">4:30 PM · Amatitlán, Guatemala</p>
+  <div class="dt r"><div class="d1">Sábado</div><div class="d2"><span class="n30">30</span><span class="mes">de enero</span></div><div class="d3">2027</div><div class="od"><i></i><b>◆</b><i></i></div><div class="d4">4:30 PM</div><div class="d5">Amatitlán, Guatemala</div></div>
  </div></section>
 
  <section class="slide sc-msg" id="s-msg"><div class="bg"></div><div class="hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i></div><div class="in">
